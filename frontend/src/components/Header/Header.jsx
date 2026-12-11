@@ -9,7 +9,7 @@ import Button from '@mui/material/Button';
 import LoginControl from '../../views/LoginControl';
 import SiteMenu from '../../views/SiteMenu';
 
-const bvhLogo = '/static/images/logo_bvh.png';
+const bvhLogo = '/static/images/logo_bvh_boos.png';
 
 const Header = (props) => {
     const { isAuthenticated, ...rest } = props;
