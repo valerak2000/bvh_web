@@ -19,6 +19,9 @@ const bvhVodozaborMashZalWP = '/static/images/vodozab1_mash.webp';
 const sberPayOnline = '/static/images/myTarget_600x600.jpg';
 const avtoplatezh = '/static/images/avtoplatezh.gif';
 const platezhKK = '/static/images/kubankredit.png';
+const boosTerminated = '/static/images/notif_terminate_akkreditation.png';
+const boosTerminatedWP = '/static/images/notif_terminate_akkreditation.webp';
+const sipmleimage = '/static/images/kubankredit.png';
 
 const splashSteps = [
     {
@@ -169,6 +172,44 @@ function HomeView(props) {
                 <br />
                 <br />
                 <SberActions />
+                <br />
+                <br />
+                <ImageZoom
+                    image={{
+                        src: sipmleimage
+                    }}
+                    shouldRespectMaxDimension={true}
+                    defaultStyles={{
+                        zoomContainer: {
+                            zIndex: 10000
+                        }
+                    }}
+                />
+                <img
+                    src={boosTerminated}
+                    alt="Описание картинки"
+                />
+                <StyledText component="div" variant="body1" color="text.secondary">
+                    <ImageZoom
+                        image={{
+                            src: boosTerminatedWP,
+                            alt: 'БООС Уведомление о прекращении деятельности в качестве аккредитованного лица',
+                        }}
+                        zoomImage={{
+                            src: boosTerminated,
+                            alt: 'БООС Уведомление о прекращении деятельности в качестве аккредитованного лица'
+                        }}
+                        shouldRespectMaxDimension={true}
+                        defaultStyles={{
+                            zoomContainer: {
+                                zIndex: 10000
+                            }
+                        }}
+                    />
+                    {
+                        'ООО "БООС" Уведомление о прекращении деятельности в качестве аккредитованного лица'
+                    }
+                </StyledText>
             </CardContent>
         </Card>
     );

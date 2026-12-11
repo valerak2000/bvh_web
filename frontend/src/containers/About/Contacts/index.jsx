@@ -33,6 +33,7 @@ const bvhMainOfficeBuild = '/static/images/main_office.jpg';
 const bvhAbonentsOfficeBuildWP = '/static/images/abon_office.webp';
 const bvhAbonentsOfficeBuild = '/static/images/abon_office.jpg';
 const rekvisity_ooo_bvh = '/static/files/media/rekvisity_ooo_bvh.pdf';
+const rekvisity_ooo_boos = '/static/files/media/rekvisity_ooo_boos.pdf';
 
 function ContactsView(props) {
     const theme = useTheme();
@@ -75,7 +76,18 @@ function ContactsView(props) {
             <FileLink
                 href={rekvisity_ooo_bvh}
                 label="Реквизиты ООО «Брюховецкое водопроводное хозяйство»"
-                sx={{ margin: 'auto auto auto 2rem' }}
+                style={{ margin: 'auto auto auto 2rem' }}
+            />
+            <CardHeader
+                subheader = 'ООО «Брюховецкое предприятие отвода и очистки стоков», ООО «БООС»'
+                sx={{
+                    paddingBottom: 0
+                }}
+            />
+            <FileLink
+                href = { rekvisity_ooo_boos } 
+                label = 'Реквизиты ООО «Брюховецкое предприятие отвода и очистки стоков»'
+                style = {{ margin: 'auto auto auto 2rem' }}
             />
             <CardContent sx={card.text}>
                 <CardActionArea onClick={handleExpandMainClick} sx={{ width: '100%' }}>
