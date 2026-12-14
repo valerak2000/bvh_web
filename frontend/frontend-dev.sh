@@ -1,2 +1,3 @@
 #!/bin/bash
-npm24 run start-dev
+npm26 run start-dev
+#pnpm run start-dev

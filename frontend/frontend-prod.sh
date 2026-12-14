@@ -1,2 +1,3 @@
 #!/bin/bash
-npm24 run start-prod
+npm26 run start-prod
+#pnpm run start-prod

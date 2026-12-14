@@ -185,10 +185,7 @@ function HomeView(props) {
                         }
                     }}
                 />
-                <img
-                    src={boosTerminated}
-                    alt="Описание картинки"
-                />
+                <img src={boosTerminated} alt="Описание картинки" />
                 <StyledText component="div" variant="body1" color="text.secondary">
                     <ImageZoom
                         image={{

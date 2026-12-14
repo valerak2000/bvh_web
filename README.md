@@ -31,7 +31,8 @@ python3 manage.py runserver --settings=bvh_web.settings.dev
 python3 -m pytest tests/python/base/test_views.py -v
 
 cd ../frontend
-npm24 i
+npm26 i
+#pnpm install approve_builds
 
 test connection to database: psql -h localhost -p 5433 -U djangoreactredux djangoreactredux_dev
 run in dev mode: ./rundev.sh
