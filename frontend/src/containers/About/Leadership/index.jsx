@@ -26,7 +26,7 @@ function LeadershipView(props) {
             <ImageList
                 cols={3}
                 padding={1}
-                cellHeight="auto"
+                rowHeight="auto"
                 sx={{
                     overflowY: 'auto',
                     height: 250
@@ -37,7 +37,7 @@ function LeadershipView(props) {
                     <ImageListItemBar
                         title="Ляшенко Александр Николаевич"
                         subtitle="Директор"
-                        titlePosition="bottom"
+                        position="bottom"
                         actionIcon={
                             <IconButton size="large">
                                 <InfoIcon />
@@ -58,7 +58,7 @@ function LeadershipView(props) {
                     <ImageListItemBar
                         title="Романова Ольга Григорьевна"
                         subtitle="Главный бухгалтер"
-                        titlePosition="bottom"
+                        position="bottom"
                         actionIcon={
                             <IconButton size="large">
                                 <InfoIcon />
@@ -77,13 +77,16 @@ function LeadershipView(props) {
             </ImageList>
             <br />
             <CardContent sx={card.text}></CardContent>
-            <br/>
+            <br />
             <Divider />
-            <CardHeader subheader="«Брюховецкое предприятие отвода и очистки стоков», ООО" {...props} />
+            <CardHeader
+                subheader="«Брюховецкое предприятие отвода и очистки стоков», ООО"
+                {...props}
+            />
             <ImageList
                 cols={3}
                 padding={1}
-                cellHeight="auto"
+                rowHeight="auto"
                 sx={{
                     overflowY: 'auto',
                     height: 250
@@ -94,7 +97,7 @@ function LeadershipView(props) {
                     <ImageListItemBar
                         title="Ляшенко Александр Николаевич"
                         subtitle="Директор"
-                        titlePosition="bottom"
+                        position="bottom"
                         actionIcon={
                             <IconButton size="large">
                                 <InfoIcon />
@@ -115,7 +118,7 @@ function LeadershipView(props) {
                     <ImageListItemBar
                         title="Романова Ольга Григорьевна"
                         subtitle="Главный бухгалтер"
-                        titlePosition="bottom"
+                        position="bottom"
                         actionIcon={
                             <IconButton size="large">
                                 <InfoIcon />
