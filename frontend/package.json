@@ -101,7 +101,7 @@
     "copy-webpack-plugin": "latest",
     "cross-env": "latest",
     "css-loader": "latest",
-    "cssnano": "8.0.10",
+    "cssnano": "^10.2.0",
     "dotenv": "^17.4.2",
     "enzyme": "latest",
     "enzyme-to-json": "latest",
