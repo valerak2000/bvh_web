@@ -190,7 +190,7 @@ function HomeView(props) {
                     <ImageZoom
                         image={{
                             src: boosTerminatedWP,
-                            alt: 'БООС Уведомление о прекращении деятельности в качестве аккредитованного лица',
+                            alt: 'БООС Уведомление о прекращении деятельности в качестве аккредитованного лица'
                         }}
                         zoomImage={{
                             src: boosTerminated,

@@ -1,11 +1,13 @@
 {
+"assumptions": {
+    "privateFieldsAsProperties": true,
+    "setPublicClassFields": true
+  },
   "presets": [
     [
       "@babel/preset-env",
       {
-        "modules": false,
-        "useBuiltIns": "entry",
-        "corejs": 3
+        "modules": false
       }
     ],
     "@babel/preset-react",
@@ -14,8 +16,8 @@
   "plugins": [
     "@babel/plugin-transform-runtime",
     ["@babel/plugin-proposal-decorators", { "version": "legacy" }],
-    ["@babel/plugin-transform-private-methods", { "loose": true }],
-    ["@babel/plugin-transform-private-property-in-object", { "loose": true }],
+    "@babel/plugin-transform-private-methods",
+    "@babel/plugin-transform-private-property-in-object",
     "@babel/plugin-transform-async-to-generator",
     [
       "import",
@@ -44,7 +46,7 @@
         }
       }
     ],
-    "babel-plugin-lodash",
+    /*"babel-plugin-lodash",
     [
       "module-resolver",
       {
@@ -59,9 +61,9 @@
           "@styles": "./src/styles"
         }
       }
-    ]
+    ]*/
   ],
-  "env": {
+  /*"env": {
     "development": {
       "presets": [
         ["@babel/preset-env", { "modules": false }],
@@ -88,5 +90,5 @@
         ["@babel/plugin-transform-modules-commonjs", { "spec": true }]
       ]
     }
-  }
+  }*/
 }

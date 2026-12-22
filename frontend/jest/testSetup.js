@@ -1,38 +1,31 @@
-import 'jsdom-global/register';
-//Setup enzyme
-import enzyme from 'enzyme';
-import Adapter from 'enzyme-adapter-react-19';
-enzyme.configure({ adapter: new Adapter() });
+// Расширения Jest для DOM-проверок (toBeInTheDocument, toHaveTextContent и т.д.)
+import '@testing-library/jest-dom';
 
-//Setup Jest
-import { createSerializer } from 'enzyme-to-json';
-expect.addSnapshotSerializer(createSerializer({ mode: 'deep' })); //deep,shallow
+// jsdom не реализует window.matchMedia, который используют некоторые
+// компоненты Material-UI и адаптивные хуки.
+if (typeof window !== 'undefined' && !window.matchMedia) {
+    Object.defineProperty(window, 'matchMedia', {
+        writable: true,
+        value: (query) => ({
+            matches: false,
+            media: query,
+            onchange: null,
+            addListener: () => {},
+            removeListener: () => {},
+            addEventListener: () => {},
+            removeEventListener: () => {},
+            dispatchEvent: () => false
+        })
+    });
+}
 
-//mock storage
-//browserMocks.js
-const localStorageMock = (function () {
-    var store = {};
+// jsdom не реализует ResizeObserver, который используют слайдеры/зумы.
+if (typeof global.ResizeObserver === 'undefined') {
+    global.ResizeObserver = class ResizeObserver {
+        observe() {}
 
-    return {
-        getItem: function (key) {
-            return store[key] || null;
-        },
-        setItem: function (key, value) {
-            store[key] = value;
-        },
-        removeItem: function (key) {
-            store[key] = undefined;
-        },
-        clear: function () {
-            store = {};
-        }
+        unobserve() {}
+
+        disconnect() {}
     };
-})();
-
-Object.defineProperty(window, 'localStorage', {
-    value: localStorageMock
-});
-
-Object.defineProperty(window, 'sessionStorage', {
-    value: localStorageMock
-});
+}
