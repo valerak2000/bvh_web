@@ -189,6 +189,7 @@
     "redux-thunk": "latest",
     "redux-toolbelt": "latest",
     "redux-toolbelt-thunk": "latest",
+    "slick-carousel": "^2.0.0",
     "uuid": "14.0.3"
   },
   "jest": {

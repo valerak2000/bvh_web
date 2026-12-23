@@ -136,23 +136,17 @@ function ContactsView(props) {
                     />
                 </Collapse>
                 <ImageZoom
-                    image={{
-                        src: bvhMainOfficeBuildWP,
-                        alt: 'Центральный офис',
-                        title: 'Центральный офис',
-                        className: ''
-                    }}
-                    zoomImage={{
+                    zoomImg={{
                         src: bvhMainOfficeBuild,
                         alt: 'Центральный офис'
                     }}
-                    shouldRespectMaxDimension={true}
-                    defaultStyles={{
-                        zoomContainer: {
-                            zIndex: 10000
-                        }
-                    }}
-                />
+                >
+                    <img
+                        src={bvhMainOfficeBuildWP}
+                        alt="Центральный офис"
+                        title="Центральный офис"
+                    />
+                </ImageZoom>
                 <Typography
                     variant="body1"
                     color="textSecondary"
@@ -356,23 +350,17 @@ function ContactsView(props) {
                     />
                 </Collapse>
                 <ImageZoom
-                    image={{
-                        src: bvhAbonentsOfficeBuildWP,
-                        alt: 'Абонентский отдел',
-                        title: 'Абонентский отдел',
-                        className: ''
-                    }}
-                    zoomImage={{
+                    zoomImg={{
                         src: bvhAbonentsOfficeBuild,
                         alt: 'Абонентский отдел'
                     }}
-                    shouldRespectMaxDimension={true}
-                    defaultStyles={{
-                        zoomContainer: {
-                            zIndex: 10000
-                        }
-                    }}
-                />
+                >
+                    <img
+                        src={bvhAbonentsOfficeBuildWP}
+                        alt="Абонентский отдел"
+                        title="Абонентский отдел"
+                    />
+                </ImageZoom>
                 <Typography
                     variant="body1"
                     color="textSecondary"

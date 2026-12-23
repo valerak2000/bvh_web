@@ -113,23 +113,17 @@ function FizlicaPaymentsView(props) {
 
                     <span style={subParagraf}>
                         <ImageZoom
-                            image={{
-                                src: instruktsiyaAvtoplatezhWP,
-                                alt: 'Инструкция для подключения услуги Автоплатеж Сбербанк',
-                                title: 'Инструкция для подключения услуги Автоплатеж Сбербанк',
-                                className: ''
-                            }}
-                            zoomImage={{
+                            zoomImg={{
                                 src: instruktsiyaAvtoplatezh,
                                 alt: 'Инструкция для подключения услуги Автоплатеж Сбербанк'
                             }}
-                            shouldRespectMaxDimension={true}
-                            defaultStyles={{
-                                zoomContainer: {
-                                    zIndex: 10000
-                                }
-                            }}
-                        />
+                        >
+                            <img
+                                src={instruktsiyaAvtoplatezhWP}
+                                alt="Инструкция для подключения услуги Автоплатеж Сбербанк"
+                                title="Инструкция для подключения услуги Автоплатеж Сбербанк"
+                            />
+                        </ImageZoom>
                     </span>
                 </Typography>
             </CardContent>

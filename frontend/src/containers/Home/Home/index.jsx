@@ -19,9 +19,9 @@ const bvhVodozaborMashZalWP = '/static/images/vodozab1_mash.webp';
 const sberPayOnline = '/static/images/myTarget_600x600.jpg';
 const avtoplatezh = '/static/images/avtoplatezh.gif';
 const platezhKK = '/static/images/kubankredit.png';
+const platezhKKWP = '/static/images/kubankredit.webp';
 const boosTerminated = '/static/images/notif_terminate_akkreditation.png';
 const boosTerminatedWP = '/static/images/notif_terminate_akkreditation.webp';
-const sipmleimage = '/static/images/kubankredit.png';
 
 const splashSteps = [
     {
@@ -100,18 +100,17 @@ function KKActions() {
         <>
             <StyledText component="div" variant="body1" color="text.secondary">
                 <ImageZoom
-                    image={{
+                    zoomImg={{
                         src: platezhKK,
-                        alt: 'КБ Кубань Кредит ООО',
-                        title: 'КБ Кубань Кредит ООО'
+                        alt: 'КБ Кубань Кредит ООО'
                     }}
-                    shouldRespectMaxDimension
-                    defaultStyles={{
-                        zoomContainer: {
-                            zIndex: 10000
-                        }
-                    }}
-                />{' '}
+                >
+                    <img
+                        src={platezhKKWP}
+                        alt="КБ Кубань Кредит ООО"
+                        title="КБ Кубань Кредит ООО"
+                    />
+                </ImageZoom>
                 Прием платежей по карте любого банка через КБ Кубань Кредит ООО может быть
                 осуществлён через приложение банка Кубань Кредит, расположенное по ссылке:
             </StyledText>
@@ -163,9 +162,19 @@ function HomeView(props) {
                 style={cardStyle.title}
             />
             <CardContent style={cardStyle.text}>
-                <Paper square elevation={0}>
-                    <Typography>{splashSteps[activeStep].label}</Typography>
-                </Paper>
+                <Slider {...settings}>
+                    {splashSteps.map((step, index) => (
+                        <div key={step.label}>
+                            {Math.abs(activeStep - index) <= 2 ? (
+                                <StyledImageZoom
+                                    src={step.webpPath}
+                                    alt={step.label}
+                                    title={step.label}
+                                />
+                            ) : null}
+                        </div>
+                    ))}
+                </Slider>
                 <br />
                 <br />
                 <KKActions />
@@ -174,38 +183,21 @@ function HomeView(props) {
                 <SberActions />
                 <br />
                 <br />
-                <ImageZoom
-                    image={{
-                        src: sipmleimage
-                    }}
-                    shouldRespectMaxDimension={true}
-                    defaultStyles={{
-                        zoomContainer: {
-                            zIndex: 10000
-                        }
-                    }}
-                />
-                <img src={boosTerminated} alt="Описание картинки" />
                 <StyledText component="div" variant="body1" color="text.secondary">
-                    <ImageZoom
-                        image={{
-                            src: boosTerminatedWP,
-                            alt: 'БООС Уведомление о прекращении деятельности в качестве аккредитованного лица'
-                        }}
-                        zoomImage={{
-                            src: boosTerminated,
-                            alt: 'БООС Уведомление о прекращении деятельности в качестве аккредитованного лица'
-                        }}
-                        shouldRespectMaxDimension={true}
-                        defaultStyles={{
-                            zoomContainer: {
-                                zIndex: 10000
-                            }
-                        }}
-                    />
                     {
-                        'ООО "БООС" Уведомление о прекращении деятельности в качестве аккредитованного лица'
+                        'ООО «БООС» Уведомление о прекращении деятельности в качестве аккредитованного лиц'
                     }
+                    <ImageZoom
+                        zoomImg={{
+                            src: boosTerminated
+                        }}
+                    >
+                        <img
+                            src={boosTerminatedWP}
+                            alt="Уведомление о прекращении деятельности в качестве аккредитованного лица"
+                            title="Уведомление о прекращении деятельности в качестве аккредитованного лица"
+                        />
+                    </ImageZoom>
                 </StyledText>
             </CardContent>
         </Card>
