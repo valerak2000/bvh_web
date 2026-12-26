@@ -154,7 +154,7 @@ export const muiTheme = createTheme({
                         fontFamily: '"PFBeauSansPro-Reg", "sans-serif"',
                         fontSize: 14,
                         width: '20rem',
-                        margin: '0rem -6.5rem 0rem 0rem'
+                        margin: '-1.5rem -7rem 0rem 0rem'
                     },
                     badgeLogon: {
                         height: 'inherit',
@@ -165,7 +165,7 @@ export const muiTheme = createTheme({
                         margin: '0rem -4.4rem 0rem 0rem'
                     },
                     button: {
-                        margin: '1.7rem 1rem 0rem 0.5rem',
+                        margin: '-0.5rem 1rem 0rem 0.1rem',
                         paddingTop: 8,
                         paddingRight: 0,
                         height: 36,
