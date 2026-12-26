@@ -1,26 +1,36 @@
-/* eslint import/no-extraneous-dependencies: ["error", {"devDependencies": true}] */
+jest.mock('isomorphic-fetch', () => jest.fn());
 
-import { expect } from 'chai';
-import nock from 'nock';
+import fetch from 'isomorphic-fetch';
 import configureStore from 'redux-mock-store';
-import thunk from 'redux-thunk';
+import { thunk } from 'redux-thunk';
 
-import * as TYPES from '../../../src/static/constants';
-import * as ACTIONS_DATA from '../../../src/static/actions/data';
-import { SERVER_URL } from '../../../src/static/utils/config';
+import * as TYPES from '../../../src/constants';
+import * as ACTIONS_DATA from '../../../src/actions/data';
+import { setNavigateFunction } from '../../../src/utils/navigate';
 
+const mockStore = configureStore([thunk]);
+
+const httpResponse = (body, status = 200) => ({
+    status,
+    statusText: status === 200 ? 'OK' : 'Error',
+    json: () => Promise.resolve(body)
+});
 
 describe('Data Actions:', () => {
-    afterEach(() => {
-        nock.cleanAll();
-    });
+    let navigate;
 
     beforeEach(() => {
-        localStorage.removeItem('token');
+        navigate = jest.fn();
+        setNavigateFunction(navigate);
+        sessionStorage.clear();
+    });
+
+    afterEach(() => {
+        jest.resetAllMocks();
     });
 
     it('dataReceiveProtectedData should create DATA_RECEIVE_PROTECTED_DATA action', () => {
-        expect(ACTIONS_DATA.dataReceiveProtectedData('data')).to.eql({
+        expect(ACTIONS_DATA.dataReceiveProtectedData('data')).toEqual({
             type: TYPES.DATA_RECEIVE_PROTECTED_DATA,
             payload: {
                 data: 'data'
@@ -28,144 +38,79 @@ describe('Data Actions:', () => {
         });
     });
 
-    it('dataFetchProtectedDataRequest should create FETCH_PROTECTED_DATA_REQUEST action', () => {
-        expect(ACTIONS_DATA.dataFetchProtectedDataRequest()).to.eql({
+    it('dataFetchProtectedDataRequest should create DATA_FETCH_PROTECTED_DATA_REQUEST action', () => {
+        expect(ACTIONS_DATA.dataFetchProtectedDataRequest()).toEqual({
             type: TYPES.DATA_FETCH_PROTECTED_DATA_REQUEST
         });
     });
 
-    it('dataFetchProtectedDataRequest should create DATA_RECEIVE_PROTECTED_DATA actions ' +
-        'when API returns 200', (done) => {
-        const expectedActions = [
+    it('dataFetchProtectedData should dispatch REQUEST and RECEIVE actions when API returns 200', async () => {
+        fetch.mockResolvedValue(httpResponse({ data: 'data' }));
+
+        const store = mockStore({});
+        await store.dispatch(ACTIONS_DATA.dataFetchProtectedData('token'));
+
+        expect(store.getActions()).toEqual([
+            { type: TYPES.DATA_FETCH_PROTECTED_DATA_REQUEST },
             {
-                type: TYPES.DATA_FETCH_PROTECTED_DATA_REQUEST
-            }, {
                 type: TYPES.DATA_RECEIVE_PROTECTED_DATA,
-                payload: {
-                    data: 'data'
-                }
+                payload: { data: 'data' }
             }
-        ];
-
-        nock(SERVER_URL)
-            .get('/api/v1/getdata/')
-            .reply(200, {
-                data: 'data'
-            });
-
-        const middlewares = [thunk];
-        const mockStore = configureStore(middlewares);
-        const store = mockStore({});
-
-        store.dispatch(ACTIONS_DATA.dataFetchProtectedData('token'))
-            .then(() => {
-                expect(store.getActions()).to.deep.equal(expectedActions);
-            }).then(done).catch(done);
+        ]);
+        expect(navigate).not.toHaveBeenCalled();
     });
 
-    it('dataFetchProtectedDataRequest should create authLogout and pushState actions when API returns 401', (done) => {
-        const expectedActions = [
+    it('dataFetchProtectedData should dispatch FAILURE(401) and navigate to /login when API returns 401', async () => {
+        fetch.mockResolvedValue(httpResponse({ non_field_errors: ['Unauthorized'] }, 401));
+
+        const store = mockStore({});
+        await store.dispatch(ACTIONS_DATA.dataFetchProtectedData('token'));
+
+        expect(store.getActions()).toEqual([
+            { type: TYPES.DATA_FETCH_PROTECTED_DATA_REQUEST },
             {
-                type: TYPES.DATA_FETCH_PROTECTED_DATA_REQUEST
-            }, {
                 type: TYPES.AUTH_LOGIN_USER_FAILURE,
-                payload: {
-                    status: 401,
-                    statusText: 'Unauthorized'
-                }
-            }, {
-                type: '@@router/CALL_HISTORY_METHOD',
-                payload: {
-                    method: 'push',
-                    args: [
-                        '/login'
-                    ]
-                }
+                payload: { status: 401, statusText: 'Unauthorized' }
             }
-        ];
-
-        nock(SERVER_URL)
-            .get('/api/v1/getdata/')
-            .reply(401, { non_field_errors: ['Unauthorized'] });
-
-        const middlewares = [thunk];
-        const mockStore = configureStore(middlewares);
-        const store = mockStore({});
-
-        store.dispatch(ACTIONS_DATA.dataFetchProtectedData('token'))
-            .then(() => {
-                expect(store.getActions()).to.deep.equal(expectedActions);
-            }).then(done).catch(done);
+        ]);
+        expect(navigate).toHaveBeenCalledWith('/login');
     });
 
-    it('dataFetchProtectedDataRequest should create authLogout and pushState actions when API returns 500', (done) => {
-        const expectedActions = [
+    it('dataFetchProtectedData should dispatch FAILURE(500) and navigate to /login when API returns 500', async () => {
+        fetch.mockResolvedValue(httpResponse({}, 500));
+
+        const store = mockStore({});
+        await store.dispatch(ACTIONS_DATA.dataFetchProtectedData('token'));
+
+        expect(store.getActions()).toEqual([
+            { type: TYPES.DATA_FETCH_PROTECTED_DATA_REQUEST },
             {
-                type: TYPES.DATA_FETCH_PROTECTED_DATA_REQUEST
-            }, {
                 type: TYPES.AUTH_LOGIN_USER_FAILURE,
                 payload: {
                     status: 500,
                     statusText: 'A server error occurred while sending your data!'
                 }
-            }, {
-                type: '@@router/CALL_HISTORY_METHOD',
-                payload: {
-                    method: 'push',
-                    args: [
-                        '/login'
-                    ]
-                }
             }
-        ];
-
-        nock(SERVER_URL)
-            .get('/api/v1/getdata/')
-            .reply(500);
-
-        const middlewares = [thunk];
-        const mockStore = configureStore(middlewares);
-        const store = mockStore({});
-
-        store.dispatch(ACTIONS_DATA.dataFetchProtectedData('token'))
-            .then(() => {
-                expect(store.getActions()).to.deep.equal(expectedActions);
-            }).then(done).catch(done);
+        ]);
+        expect(navigate).toHaveBeenCalledWith('/login');
     });
 
-    it('dataFetchProtectedDataRequest should create authLogout and pushState actions when API ' +
-        'has no response', (done) => {
-        const expectedActions = [
+    it('dataFetchProtectedData should dispatch FAILURE(Connection Error) and navigate to /login when fetch rejects', async () => {
+        fetch.mockRejectedValue(new Error('network error'));
+
+        const store = mockStore({});
+        await store.dispatch(ACTIONS_DATA.dataFetchProtectedData('token'));
+
+        expect(store.getActions()).toEqual([
+            { type: TYPES.DATA_FETCH_PROTECTED_DATA_REQUEST },
             {
-                type: TYPES.DATA_FETCH_PROTECTED_DATA_REQUEST
-            }, {
                 type: TYPES.AUTH_LOGIN_USER_FAILURE,
                 payload: {
                     status: 'Connection Error',
                     statusText: 'An error occurred while sending your data!'
                 }
-            }, {
-                type: '@@router/CALL_HISTORY_METHOD',
-                payload: {
-                    method: 'push',
-                    args: [
-                        '/login'
-                    ]
-                }
             }
-        ];
-
-        nock(SERVER_URL)
-            .get('/api/v1/getdata/')
-            .reply();
-
-        const middlewares = [thunk];
-        const mockStore = configureStore(middlewares);
-        const store = mockStore({});
-
-        store.dispatch(ACTIONS_DATA.dataFetchProtectedData('token'))
-            .then(() => {
-                expect(store.getActions()).to.deep.equal(expectedActions);
-            }).then(done).catch(done);
+        ]);
+        expect(navigate).toHaveBeenCalledWith('/login');
     });
 });

@@ -1,202 +1,128 @@
-/* eslint import/no-extraneous-dependencies: ["error", {"devDependencies": true}] */
-/* eslint import/no-named-default: 0 */
-
-import React from 'react';
-import sinon from 'sinon';
-import nock from 'nock';
-import { expect } from 'chai';
-import { mount } from 'enzyme';
-
+import { render, screen, fireEvent } from '@testing-library/react';
+import { Provider } from 'react-redux';
 import configureStore from 'redux-mock-store';
-import thunk from 'redux-thunk';
 
-import { default as LoginViewConnected, LoginViewNotConnected } from '../../../src/static/containers/Login';
+import { useNavigate, useLocation } from 'react-router';
 
-import * as TYPES from '../../../src/static/constants';
-import { SERVER_URL } from '../../../src/static/utils/config';
+// react-router v8 поставляется как ESM-пакет, который нельзя корректно
+// подключить в jest-окружении CommonJS. Для изолированного теста LoginView
+// маршрутизация не важна, поэтому подменяем хуки простыми заглушками.
+jest.mock('react-router', () => ({
+    __esModule: true,
+    useNavigate: jest.fn(),
+    useLocation: jest.fn()
+}));
 
-describe('Login View Tests (Container):', () => {
-    describe('Implementation:', () => {
-        context('Empty State:', () => {
-            let wrapper;
-            const spies = {
-                authLoginUser: sinon.spy()
-            };
-            const props = {
-                actions: {
-                    authLoginUser: spies.authLoginUser
-                },
-                isAuthenticating: false,
-                isAuthenticated: false,
-                statusText: null,
-                dispatch: () => {}
-            };
+// Изолируем контейнер от реальных thunk-экшенов авторизации.
+jest.mock('../../../src/actions/auth', () => ({
+    __esModule: true,
+    authLoginUser: jest.fn(() => ({ type: 'AUTH_LOGIN_USER_REQUEST' }))
+}));
 
-            beforeEach(() => {
-                wrapper = mount(<LoginViewNotConnected {...props} />);
-            });
+import LoginView from '../../../src/containers/Login/index.jsx';
+import * as authActions from '../../../src/actions/auth';
 
-            it('should render correctly', () => {
-                return expect(wrapper).to.be.ok;
-            });
+const mockStore = configureStore([]);
+const mockNavigate = jest.fn();
+const mockLocation = { search: '' };
 
-            it('should have two inputs ([text,password]) and one button ', () => {
-                const input = wrapper.find('input');
-
-                expect(input).to.have.length(2);
-                expect(input.at(0).prop('type')).to.equal('text');
-                expect(input.at(1).prop('type')).to.equal('password');
-            });
-
-            it('should call prop action with 3 arguments on button click', () => {
-                wrapper.setState({
-                    formValues: {
-                        email: 'a@a.com',
-                        password: '123'
-                    },
-                    redirectTo: '/'
-                });
-
-                wrapper.find('form').simulate('submit');
-                expect(spies.authLoginUser.calledWith('a@a.com', '123', '/')).to.equal(true);
-            });
-        });
-        context('Wrong login state:', () => {
-            let wrapper;
-            const spies = {
-                authLoginUser: sinon.spy()
-            };
-            const props = {
-                actions: {
-                    authLoginUser: spies.authLoginUser
-                },
-                isAuthenticating: false,
-                isAuthenticated: false,
-                dispatch: () => {},
-                statusText: 'Authentication Error: 401 UNAUTHORIZED'
-            };
-
-            beforeEach(() => {
-                wrapper = mount(<LoginViewNotConnected {...props} />);
-            });
-
-            it('should render correctly', () => {
-                return expect(wrapper).to.be.ok;
-            });
-
-            it('should have one div with class alert alert-danger', () => {
-                const div = wrapper.find('div.alert-danger');
-
-                expect(div).to.have.length(1);
-                expect(div.text()).to.equal(props.statusText);
-            });
-
-            it('should have two inputs ([text,password]) and one button', () => {
-                const input = wrapper.find('input');
-                expect(input).to.have.length(2);
-                expect(input.at(0).prop('type')).to.equal('text');
-                expect(input.at(1).prop('type')).to.equal('password');
-
-                expect(wrapper.find('button')).to.have.length(1);
-            });
-
-            it('should call prop action with 3 arguments on button click', () => {
-                wrapper.setState({
-                    formValues: {
-                        email: 'a@a.com',
-                        password: '123'
-                    },
-                    redirectTo: '/'
-                });
-
-                wrapper.find('form').simulate('submit');
-                expect(spies.authLoginUser.calledWith('a@a.com', '123', '/')).to.equal(true);
-            });
-
-            it('should update state on form change', () => {
-                wrapper.setState({
-                    formValues: {
-                        email: 'a@a.com',
-                        password: '123'
-                    },
-                    redirectTo: '/'
-                });
-
-                const inputEmail = wrapper.find('input').at(0);
-                inputEmail.simulate('change', { target: { value: 'b@b.com' } });
-
-                expect(wrapper.state()).to.eql({
-                    formValues: {
-                        email: 'b@b.com',
-                        password: '123'
-                    },
-                    redirectTo: '/'
-                });
-            });
-        });
+const renderLogin = (authState = {}) => {
+    const store = mockStore({
+        auth: {
+            isAuthenticated: false,
+            isAuthenticating: false,
+            statusText: '',
+            ...authState
+        }
     });
 
-    describe('Store Integration:', () => {
-        context('State map:', (done) => {
-            nock(SERVER_URL)
-                .post('/api/v1/accounts/login/')
-                .reply(200, {
-                    statusText: 'some text'
-                });
+    return render(
+        <Provider store={store}>
+            <LoginView />
+        </Provider>
+    );
+};
 
-            const state = {
-                auth: {
-                    token: 'token',
-                    userName: 'a@a.com',
-                    isAuthenticated: true,
-                    isAuthenticating: false,
-                    statusText: 'You have been successfully logged in.'
-                }
-            };
-            const expectedActions = [
-                {
-                    type: TYPES.AUTH_LOGIN_USER_SUCCESS,
-                    payload: {
-                        auth: {}
-                    }
-                }, {
-                    type: TYPES.AUTH_LOGIN_USER_FAILURE,
-                    payload: {
-                        status: null,
-                        statusText: null
-                    }
-                },
-                {
-                    type: TYPES.AUTH_LOGIN_USER_REQUEST
-                },
-                {
-                    type: TYPES.AUTH_LOGOUT_USER
-                }
-            ];
+const fillCredentials = (email = 'a@a.com', password = '123') => {
+    fireEvent.change(screen.getByLabelText('E-mail или Логин'), {
+        target: { name: 'email', value: email }
+    });
+    fireEvent.change(screen.getByLabelText('Пароль'), {
+        target: { name: 'password', value: password }
+    });
+};
 
-            const middlewares = [thunk];
-            const mockStore = configureStore(middlewares);
-            const store = mockStore(state, expectedActions, done);
+const submitForm = () => {
+    fireEvent.submit(screen.getByRole('button', { name: 'Войти' }).closest('form'));
+};
 
-            const wrapper = mount(<LoginViewConnected store={store} />);
+describe('Login View Tests (Container):', () => {
+    beforeEach(() => {
+        mockLocation.search = '';
+        useNavigate.mockReturnValue(mockNavigate);
+        useLocation.mockReturnValue(mockLocation);
+    });
 
-            it('should have one div with class alert alert-success', () => {
-                const div = wrapper.find('div.alert-success');
+    it('should render the e-mail and password fields', () => {
+        renderLogin();
 
-                expect(div).to.have.length(1);
-                expect(div.text()).to.equal(wrapper.node.selector.props.statusText);
-            });
+        expect(screen.getByLabelText('E-mail или Логин')).toBeInTheDocument();
+        expect(screen.getByLabelText('Пароль')).toHaveAttribute('type', 'password');
+    });
 
-            it('props', () => {
-                expect(wrapper.node.selector.props.isAuthenticating).to.equal(state.auth.isAuthenticating);
-                expect(wrapper.node.selector.props.statusText).to.equal(state.auth.statusText);
-            });
+    it('should render a single submit button and no registration button', () => {
+        renderLogin();
 
-            it('actions', () => {
-                expect(wrapper.node.selector.props.actions.authLoginUser).to.not.equal(undefined);
-            });
+        expect(screen.getAllByRole('button')).toHaveLength(1);
+        expect(screen.getByRole('button', { name: 'Войти' })).toHaveAttribute('type', 'submit');
+        expect(
+            screen.queryByRole('button', { name: 'Зарегистрироваться' })
+        ).not.toBeInTheDocument();
+    });
 
-            nock.cleanAll();
+    it('should call authLoginUser with credentials and the `next` redirect on submit', () => {
+        mockLocation.search = '?next=%2Fprotected';
+        renderLogin();
+
+        fillCredentials('a@a.com', '123');
+        submitForm();
+
+        expect(authActions.authLoginUser).toHaveBeenCalledWith('a@a.com', '123', '/protected');
+    });
+
+    it('should fall back to "/" when no `next` parameter is present', () => {
+        mockLocation.search = '';
+        renderLogin();
+
+        fillCredentials('a@a.com', '123');
+        submitForm();
+
+        expect(authActions.authLoginUser).toHaveBeenCalledWith('a@a.com', '123', '/');
+    });
+
+    it('should not call authLoginUser when the form is incomplete', () => {
+        renderLogin();
+
+        fireEvent.change(screen.getByLabelText('E-mail или Логин'), {
+            target: { name: 'email', value: 'a@a.com' }
         });
+        submitForm();
+
+        expect(authActions.authLoginUser).not.toHaveBeenCalled();
+    });
+
+    it('should redirect to the `next` target when already authenticated', () => {
+        mockLocation.search = '?next=/protected';
+        renderLogin({ isAuthenticated: true });
+
+        expect(mockNavigate).toHaveBeenCalledWith('/protected', { replace: true });
+    });
+
+    it('should display the status text in an alert', () => {
+        renderLogin({ statusText: 'Authentication Error: 401 UNAUTHORIZED' });
+
+        expect(screen.getByRole('alert')).toHaveTextContent(
+            'Authentication Error: 401 UNAUTHORIZED'
+        );
     });
 });

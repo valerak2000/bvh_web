@@ -1,104 +1,59 @@
-import React, { Component } from 'react';
+import { useState, useEffect } from 'react';
 import { bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
-import classNames from 'classnames';
 import PropTypes from 'prop-types';
-import { useNavigate } from 'react-router';
+import { useNavigate, useLocation } from 'react-router';
+import Box from '@mui/material/Box';
+import TextField from '@mui/material/TextField';
+import Button from '@mui/material/Button';
+import Alert from '@mui/material/Alert';
 import * as actionCreators from '../../actions/auth';
 
-const Form = t.form.Form;
-
-const Login = t.struct({
-    email: t.String,
-    password: t.String
-});
-
-const LoginFormOptions = {
-    //auto: 'placeholders', //'placeholders', 'labels',
-    //help: <i>Hint: a@a.com / qw</i>,
-    fields: {
-        email: {
-            label: 'E-mail или Логин',
-            //legend: 'E-mail или Логин'
-            attrs: {
-                autoFocus: true,
-                placeholder: 'ivanov@mail.ru'
-            }
-        },
-        password: {
-            label: 'Пароль',
-            //legend: 'Пароль',
-            type: 'password'
-        }
-    },
-    i18n: {
-        Email: 'E-mail',
-        Password: 'Пароль',
-        optional: ' (необязательный)',
-        required: ' *',
-        add: 'Добавить',
-        remove: 'Убрать',
-        up: 'Вверх',
-        down: 'Вниз'
+function extractRedirect(search) {
+    if (!search) {
+        return '/';
     }
-};
+    const match = search.match(/next=([^&]*)/);
+    return match ? decodeURIComponent(match[1]) : '/';
+}
 
 function LoginView(props) {
-    const { dispatch, isAuthenticated, isAuthenticating, statusText, actions, location } = props;
+    const { isAuthenticated, isAuthenticating, statusText, actions } = props;
     const navigate = useNavigate();
-    const [formValues, setFormValues] = React.useState({
+    const location = useLocation();
+
+    const [formValues, setFormValues] = useState({
         email: '',
         password: ''
     });
-    const redirectRoute = location ? extractRedirect(location.search) || '/' : '/';
-    const [redirectTo] = React.useState(redirectRoute);
-    let loginForm = React.useRef(null);
 
-    React.useEffect(() => {
+    const redirectTo = extractRedirect(location?.search);
+
+    useEffect(() => {
         if (isAuthenticated) {
-            navigate('/');
+            navigate(redirectTo, { replace: true });
         }
-    }, [isAuthenticated, navigate]);
+    }, [isAuthenticated, navigate, redirectTo]);
 
-    const onFormChange = (value) => {
-        setFormValues(value);
-    };
-
-    const extractRedirect = (string) => {
-        const match = string.match(/next=(.*)/);
-        return match ? match[1] : '/';
+    const onFormChange = (e) => {
+        const { name, value } = e.target;
+        setFormValues((prev) => ({ ...prev, [name]: value }));
     };
 
     const login = (e) => {
         e.preventDefault();
-        const value = loginForm.current.getValue();
-        if (value) {
-            actions.authLoginUser(value.email, value.password, redirectTo);
-        }
-    };
-
-    const signup = (e) => {
-        e.preventDefault();
-        const value = loginForm.current.getValue();
-        if (value) {
-            actions.signupLoginUser(value.email, value.password, redirectTo);
+        if (formValues.email && formValues.password) {
+            actions.authLoginUser(formValues.email, formValues.password, redirectTo);
         }
     };
 
     let statusTextElement = null;
     if (statusText) {
-        const statusTextClassNames = classNames({
-            alert: true,
-            'alert-danger': statusText.indexOf('Authentication Error') === 0,
-            'alert-success': statusText.indexOf('Authentication Error') !== 0
-        });
-
+        const severity = statusText.indexOf('Authentication Error') === 0 ? 'error' : 'success';
         statusTextElement = (
-            <div className="row">
-                <div className="col-sm-12">
-                    <div className={statusTextClassNames}>{statusText}</div>
-                </div>
-            </div>
+            <Box sx={{ mb: 2 }}>
+                <Alert severity={severity}>{statusText}</Alert>
+            </Box>
         );
     }
 
@@ -107,43 +62,47 @@ function LoginView(props) {
             <h1 className="text-center">Вход в личный кабинет</h1>
             <div className="login-container margin-top-medium">
                 {statusTextElement}
-                <form onSubmit={login}>
-                    <Form
-                        ref={(ref) => {
-                            loginForm.current = ref;
-                        }}
-                        type={Login}
-                        options={LoginFormOptions}
-                        value={formValues}
+                <Box
+                    component="form"
+                    onSubmit={login}
+                    noValidate
+                    sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}
+                >
+                    <TextField
+                        name="email"
+                        label="E-mail или Логин"
+                        placeholder="ivanov@mail.ru"
+                        value={formValues.email}
                         onChange={onFormChange}
-                        context={{ locale: 'ru-RU' }}
+                        autoFocus
+                        fullWidth
+                        autoComplete="username"
                     />
-                    <button
-                        disabled={isAuthenticating}
-                        type="submit"
-                        className="btn btn-default btn-primary btn-block"
-                    >
+                    <TextField
+                        name="password"
+                        label="Пароль"
+                        type="password"
+                        value={formValues.password}
+                        onChange={onFormChange}
+                        fullWidth
+                        autoComplete="current-password"
+                    />
+                    <Button type="submit" variant="contained" disabled={isAuthenticating} fullWidth>
                         Войти
-                    </button>
-                    <button disabled={isAuthenticating} className="btn btn-block" onClick={signup}>
-                        Зарегистрироваться
-                    </button>
-                </form>
+                    </Button>
+                </Box>
             </div>
         </div>
     );
 }
 
 LoginView.propTypes = {
-    dispatch: PropTypes.func.isRequired,
     isAuthenticated: PropTypes.bool.isRequired,
     isAuthenticating: PropTypes.bool.isRequired,
     statusText: PropTypes.string,
     actions: PropTypes.shape({
-        authLoginUser: PropTypes.func.isRequired,
-        signupLoginUser: PropTypes.func.isRequired
-    }).isRequired,
-    location: PropTypes.object
+        authLoginUser: PropTypes.func.isRequired
+    }).isRequired
 };
 
 LoginView.defaultProps = {
@@ -160,7 +119,6 @@ const mapStateToProps = (state) => {
 
 const mapDispatchToProps = (dispatch) => {
     return {
-        dispatch,
         actions: bindActionCreators(actionCreators, dispatch)
     };
 };

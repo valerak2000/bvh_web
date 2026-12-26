@@ -10,7 +10,7 @@ module.exports = merge(commonConfig('development'), {
     devtool: 'source-map',
 
     output: {
-        devtoolModuleFilenameTemplate: 'webpack:///[resource-path]',
+        devtoolModuleFilenameTemplate: 'webpack:///[resource-path]'
     },
 
     optimization: {
@@ -22,29 +22,29 @@ module.exports = merge(commonConfig('development'), {
                     name: 'vendors',
                     chunks: 'all',
                     priority: -10,
-                    reuseExistingChunk: true,
+                    reuseExistingChunk: true
                 },
                 react: {
                     test: /[\\/]node_modules[\\/](react|react-dom)[\\/]/,
                     name: 'react',
                     priority: 21,
-                    reuseExistingChunk: true,
+                    reuseExistingChunk: true
                 },
                 mui: {
                     test: /[\\/]node_modules[\\/](@mui)/,
                     name: 'mui',
                     chunks: 'all',
-                    priority: 20,
+                    priority: 20
                 },
                 moment: {
                     test: /[\\/]node_modules[\\/]moment[\\/]/,
                     name: 'moment',
                     priority: 19,
-                    reuseExistingChunk: true,
-                },
-            },
+                    reuseExistingChunk: true
+                }
+            }
         },
-        
+
         runtimeChunk: {
             name: 'runtime'
         }
@@ -58,43 +58,43 @@ module.exports = merge(commonConfig('development'), {
         // Включаем historyApiFallback для SPA
         historyApiFallback: {
             index: '/static/bundles/index.html',
-            disableDotRule: true,
+            disableDotRule: true
         },
         static: [
             {
                 directory: path.join(__dirname, '../../static/bundles'),
-                publicPath: '/static/bundles/',
+                publicPath: '/static/bundles/'
             },
             {
                 directory: path.join(__dirname, '../../static'),
-                publicPath: '/static/',
-            },
+                publicPath: '/static/'
+            }
         ],
         client: {
             overlay: {
                 errors: true,
-                warnings: false,
+                warnings: false
             },
             // Улучшаем стабильность WebSocket соединения
             webSocketURL: {
                 hostname: 'localhost',
                 port: port,
                 pathname: '/ws',
-                protocol: 'ws',
+                protocol: 'ws'
             },
-            reconnect: 5, // Количество попыток переподключения
+            reconnect: 5 // Количество попыток переподключения
         },
         compress: true,
-        headers: {
-            'Access-Control-Allow-Origin': '*',
-        },
+        // Разрешаем все источники. Заменяет ручной заголовок
+        // 'Access-Control-Allow-Origin: *', который устарел в webpack-dev-server 6.
+        allowedOrigins: 'all',
         // Записываем бандлы на диск для отладки
         devMiddleware: {
             writeToDisk: true,
-            publicPath: '/static/bundles/',
+            publicPath: '/static/bundles/'
         },
         // Явно указываем тип WebSocket сервера
-        webSocketServer: 'ws',
+        webSocketServer: 'ws'
     },
 
     plugins: [],

@@ -71,7 +71,7 @@ function ListNews(props) {
                 <img src = { item.picture } alt = { item.title } />
                 <ImageListItemBar
                     title = { `${ item.title }` }
-                    titlePosition = 'bottom'
+                    position = 'bottom'
                     subtitle = { <span>{ item.date }</span> }
                     actionIcon = {
                         <IconButton size="large">
@@ -105,7 +105,7 @@ function ListNews(props) {
                 }}>
                     <ImageList
                         cols = { 3 }
-                        cellHeight = { 180 }
+                        rowHeight = { 180 }
                         sx = {{
                             width: 950,
                             transform: 'translateZ(0)',

@@ -7,7 +7,10 @@ import { authLoginUserSuccess } from './actions/auth';
 import ExceptionHandler from './components/ExceptionHandler';
 import configureStore from './store/configureStore';
 import Root from './containers/Root/Root';
-import { setNavigateFunction } from './utils/navigate';
+//import { setNavigateFunction } from './utils/navigate';
+import 'react-medium-image-zoom/dist/styles.css';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
 
 const initialState = {};
 const base = GetBaseUrl();

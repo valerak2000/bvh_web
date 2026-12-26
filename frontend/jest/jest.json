@@ -7,23 +7,22 @@
   "moduleNameMapper": {
     "\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$":
       "<rootDir>/jest/__mocks__/fileMock.js",
-    "\\.(css|scss|less)$": "<rootDir>/jest/__mocks__/styleMock.js"
+    "\\.(css|scss|sass|less)$": "<rootDir>/jest/__mocks__/styleMock.js"
   },
   "moduleFileExtensions": ["js", "jsx", "ts", "tsx"],
-  "roots": ["<rootDir>/tests/", "<rootDir>/src/"],
   "moduleDirectories": ["node_modules"],
   "transform": {
-    "^.+\\.(js|jsx|ts|tsx)$": ["@swc/jest"]
+    "^.+\\.(js|jsx|ts|tsx)$": ["@swc/jest", { "module": { "type": "commonjs" } }]
   },
-  "transformIgnorePatterns": ["/node_modules/"],
-  "testRegex": "/tests/.*\\.spec\\.(js|jsx|ts|tsx)$",
+  "transformIgnorePatterns": ["/node_modules/(?!(lodash-es|react-router|@remix-run)/)"],
+  "testRegex": "/tests/.*\\.(spec|specs)\\.(js|jsx|ts|tsx)$",
   "globals": {
     "NODE_ENV": "test",
     "DEVELOPMENT": false,
-    "FAKE_SERVER": false,
-    "window": {}
+    "FAKE_SERVER": false
   },
-  "bail": true,
+  "clearMocks": true,
+  "bail": false,
   "verbose": true,
   "testEnvironment": "jsdom",
   "reporters": [
