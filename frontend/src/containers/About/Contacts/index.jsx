@@ -100,9 +100,8 @@ function ContactsView(props) {
                     >
                         <CardHeader
                             title="Центральный офис"
-                            titleTypographyProps={card.subtitle1}
                             subheader="Карта"
-                            subheaderTypographyProps={card.subtitle2}
+                            slotProps={{ title: card.subtitle1, subheader: card.subtitle2 }}
                             sx={{
                                 display: 'inline-block',
                                 verticalAlign: 'top',
@@ -315,9 +314,8 @@ function ContactsView(props) {
                     >
                         <CardHeader
                             title="Абонентский отдел"
-                            titleTypographyProps={card.subtitle1}
                             subheader="Карта"
-                            subheaderTypographyProps={card.subtitle2}
+                            slotProps={{ title: card.subtitle1, subheader: card.subtitle2 }}
                             sx={{
                                 display: 'inline-block',
                                 verticalAlign: 'top',

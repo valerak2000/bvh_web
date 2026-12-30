@@ -1,8 +1,8 @@
 module.exports = {
     plugins: [
-        require('autoprefixer')({
-            overrideBrowserslist: ['> 1%', 'last 2 versions', 'not ie <= 8']
-        }),
+        // Таргеты берутся из общего .browserslistrc (синхронизированы с MUI v9),
+        // поэтому overrideBrowserslist здесь не задаётся.
+        require('autoprefixer')(),
         require('cssnano')()
     ]
 };

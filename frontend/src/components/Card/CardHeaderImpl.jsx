@@ -4,27 +4,22 @@ import { useTheme } from '@mui/material/styles';
 import MuiCardHeader from '@mui/material/CardHeader';
 
 function CardHeaderImpl(props) {
-    const {
-        title,
-        titleTypographyProps: titleTypographyPropsProp,
-        subheader,
-        subheaderTypographyProps: subheaderTypographyPropsProp,
-        sx: sxProp,
-        ...other
-    } = props;
+    const { title, subheader, slotProps: slotPropsProp, sx: sxProp, ...other } = props;
     const theme = useTheme();
     const card = theme?.app?.card || {};
 
-    const titleTypographyProps = titleTypographyPropsProp ?? card.titleTypography;
-    const subheaderTypographyProps = subheaderTypographyPropsProp ?? card.subheaderTypography;
+    const slotProps = {
+        title: card.titleTypography,
+        subheader: card.subheaderTypography,
+        ...slotPropsProp
+    };
     const sx = sxProp ?? card.title;
 
     return (
         <MuiCardHeader
             title={title}
-            titleTypographyProps={titleTypographyProps}
             subheader={subheader}
-            subheaderTypographyProps={subheaderTypographyProps}
+            slotProps={slotProps}
             sx={sx}
             {...other}
         />

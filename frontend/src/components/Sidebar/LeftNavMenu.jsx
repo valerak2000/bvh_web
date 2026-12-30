@@ -99,14 +99,16 @@ function NavMenu(props) {
                         )}
                         <ListItemText
                             primary={item.primaryText}
-                            primaryTypographyProps={{
-                                variant: 'body1',
-                                color: 'primary'
-                            }}
                             secondary={item.secondaryText}
-                            secondaryTypographyProps={{
-                                variant: 'body2',
-                                color: 'primary'
+                            slotProps={{
+                                primary: {
+                                    variant: 'body1',
+                                    color: 'primary'
+                                },
+                                secondary: {
+                                    variant: 'body2',
+                                    color: 'primary'
+                                }
                             }}
                         />
                         {hasChildren && (open ? <ExpandLess /> : <ExpandMore />)}
@@ -137,14 +139,16 @@ function NavMenu(props) {
                                                 )}
                                                 <ListItemText
                                                     primary={ni.primaryText}
-                                                    primaryTypographyProps={{
-                                                        variant: 'body1',
-                                                        color: 'primary'
-                                                    }}
                                                     secondary={ni.secondaryText}
-                                                    secondaryTypographyProps={{
-                                                        variant: 'body2',
-                                                        color: 'primary'
+                                                    slotProps={{
+                                                        primary: {
+                                                            variant: 'body1',
+                                                            color: 'primary'
+                                                        },
+                                                        secondary: {
+                                                            variant: 'body2',
+                                                            color: 'primary'
+                                                        }
                                                     }}
                                                 />
                                             </ListItemButton>

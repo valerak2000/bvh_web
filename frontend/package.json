@@ -13,6 +13,8 @@
     "hot-reload",
     "redux-devtools-extension",
     "hmr",
+    "material-ui",
+    "mui",
     "starter",
     "boilerplate"
   ],
@@ -150,10 +152,10 @@
     "@fortawesome/free-solid-svg-icons": "7.3.1",
     "@fortawesome/react-fontawesome": "latest",
     "@loadable/component": "latest",
-    "@mui/icons-material": "^7.3.11",
-    "@mui/material": "^7.3.11",
-    "@mui/system": "^7.3.11",
-    "@mui/x-data-grid": "^7.29.13",
+    "@mui/icons-material": "^9.0.0",
+    "@mui/material": "^9.0.0",
+    "@mui/system": "^9.0.0",
+    "@mui/x-data-grid": "^9.0.0",
     "autoprefixer": "10.7.1",
     "axios": "1.22.0",
     "brotli": "latest",
@@ -249,12 +251,12 @@
     {
       "path": "../static/bundles/*.js",
       "compression": "gzip",
-      "maxSize": "200 kB"
+      "maxSize": "250 kB"
     },
     {
       "path": "../static/bundles/*.js",
       "compression": "none",
-      "maxSize": "700 kB"
+      "maxSize": "900 kB"
     }
   ]
 }

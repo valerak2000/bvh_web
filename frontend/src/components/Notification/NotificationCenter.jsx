@@ -201,17 +201,19 @@ function NotificationCenter({
                     </>
                 }
                 placement="bottom"
-                PopperProps={{
-                    popperOptions: {
-                        modifiers: [
-                            {
-                                name: 'arrow',
-                                enabled: Boolean(arrowRef),
-                                options: {
-                                    element: arrowRef
+                slotProps={{
+                    popper: {
+                        popperOptions: {
+                            modifiers: [
+                                {
+                                    name: 'arrow',
+                                    enabled: Boolean(arrowRef),
+                                    options: {
+                                        element: arrowRef
+                                    }
                                 }
-                            }
-                        ]
+                            ]
+                        }
                     }
                 }}
             >

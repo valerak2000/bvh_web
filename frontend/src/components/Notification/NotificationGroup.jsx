@@ -92,7 +92,7 @@ function NotificationGroup(props) {
                         {unReadItems.length > 0 ? unReadItems.length : items.length}
                     </Avatar>
                 </ListItemAvatar>
-                <ListItemText primaryTypographyProps={{ className: 'title' }} primary={title} />
+                <ListItemText slotProps={{ primary: { className: 'title' } }} primary={title} />
                 {open && (
                     <Tooltip title="clear" placement="top">
                         <IconButton className="iconButton" onClick={onCloseAll} size="large">

@@ -287,6 +287,15 @@ export const muiTheme = createTheme({
                 disableRipple: true
             }
         },
+        // v9 снизил дефолтный min-width ListItemIcon с 56px до 36px (§3.7).
+        // Возвращаем прежнее значение, чтобы избежать визуальной регрессии списков/меню.
+        MuiListItemIcon: {
+            styleOverrides: {
+                root: {
+                    minWidth: 56
+                }
+            }
+        },
         MuiTabs: {
             styleOverrides: {
                 indicator: {

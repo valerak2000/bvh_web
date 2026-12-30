@@ -1,0 +1,16 @@
+# Браузерные таргеты проекта.
+#
+# Синхронизированы с минимальными требованиями Material UI v9
+# (см. docs/memo-mui-v9-migration-plan.md, §3.11 и §Этап 6):
+#   Chrome >= 117, Edge >= 119, Firefox >= 121, Safari/iOS >= 17.
+#
+# Файл читается автоматически:
+#   - autoprefixer / cssnano (postcss-loader, см. postcss.config.js);
+#   - @babel/preset-env (babel-loader, см. .babelrc) — если targets не заданы явно.
+# Для обновления данных о версиях браузеров: npx update-browserslist-db@latest
+
+chrome >= 117
+edge >= 119
+firefox >= 121
+safari >= 17
+ios_saf >= 17

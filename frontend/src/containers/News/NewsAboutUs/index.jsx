@@ -67,9 +67,11 @@ function ListNewsAboutUs(props) {
                     </ListItemAvatar>
                     <ListItemText
                         primary={`${item.date} ${item.title}`}
-                        primaryTypographyProps={{
-                            variant: 'body1',
-                            color: 'textSecondary'
+                        slotProps={{
+                            primary: {
+                                variant: 'body1',
+                                color: 'textSecondary'
+                            }
                         }}
                         secondary={item.source}
                     />

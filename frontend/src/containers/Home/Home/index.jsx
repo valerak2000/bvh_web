@@ -158,7 +158,7 @@ function HomeView(props) {
         <Card square={true} sx={cardStyle}>
             <CardHeader
                 title="Брюховецкий водоканал"
-                titleTypographyProps={cardStyle.titleTypography}
+                slotProps={{ title: cardStyle.titleTypography }}
                 style={cardStyle.title}
             />
             <CardContent style={cardStyle.text}>

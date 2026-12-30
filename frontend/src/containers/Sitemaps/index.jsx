@@ -62,9 +62,11 @@ function ListSiteMaps(props) {
                         ) : (
                             <ListItemText
                                 primary={item.primaryText}
-                                primaryTypographyProps={{
-                                    variant: 'body1',
-                                    color: 'textSecondary'
+                                slotProps={{
+                                    primary: {
+                                        variant: 'body1',
+                                        color: 'textSecondary'
+                                    }
                                 }}
                             />
                         )}
@@ -83,9 +85,11 @@ function ListSiteMaps(props) {
                         )}
                         <ListItemText
                             primary={item.primaryText}
-                            primaryTypographyProps={{
-                                variant: 'body1',
-                                color: 'textSecondary'
+                            slotProps={{
+                                primary: {
+                                    variant: 'body1',
+                                    color: 'textSecondary'
+                                }
                             }}
                         />
                     </ListItemButton>
