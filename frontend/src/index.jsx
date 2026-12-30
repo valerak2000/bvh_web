@@ -29,6 +29,29 @@ if (token !== null) {
     store.dispatch(authLoginUserSuccess(token, user));
 }
 
+// Webpack 5 (>= 5.113) при HMR отклоняет загрузку ленивого чанка, собранного
+// другой сборкой: "Loaded chunk <name> is from another build, and the update
+// failed (fail)". Ошибка приходит из рантайма webpack вне React, поэтому ловим
+// её глобально и перезагружаем страницу для получения согласованных чанков.
+const isStaleChunkError = (reason) => {
+    const message = reason instanceof Error ? reason.message : String(reason);
+    return message.includes('is from another build');
+};
+
+window.addEventListener('unhandledrejection', (event) => {
+    if (isStaleChunkError(event.reason)) {
+        event.preventDefault();
+        window.location.reload();
+    }
+});
+
+window.addEventListener('error', (event) => {
+    if (isStaleChunkError(event.error || event.message)) {
+        event.preventDefault();
+        window.location.reload();
+    }
+});
+
 const root = createRoot(document.getElementById('root'));
 
 const renderComponent = () => {
