@@ -12,17 +12,9 @@ function AvailableCapacityMapView(props) {
     const { card } = theme.app;
 
     return (
-        <Card
-            square = { true }
-            sx = { card }
-        >
-            <CardHeader
-                title = 'Карта доступной мощности'
-                { ...props }
-            />
-            <CardContent
-                sx = { card.text }
-            >
+        <Card square={true} sx={card}>
+            <CardHeader title="Карта доступной мощности" {...props} />
+            <CardContent sx={card.text}>
                 <UnderConstruct />
             </CardContent>
         </Card>
@@ -30,7 +22,7 @@ function AvailableCapacityMapView(props) {
 }
 
 AvailableCapacityMapView.propTypes = {
-    theme: PropTypes.object.isRequired,
+    theme: PropTypes.object.isRequired
 };
 
 export default AvailableCapacityMapView;

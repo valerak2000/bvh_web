@@ -7,20 +7,20 @@ import Default from './constants';
 //Get the millisecond of current time.
 
 export const GetBaseUrl = () => {
-  const key = 'BASE_URL';
+    const key = 'BASE_URL';
 
-  const base: string =
-    window.sessionStorage.getItem(key) ||
-    document.getElementsByTagName('base')[0]?.getAttribute('href') ||
-    '/';
+    const base: string =
+        window.sessionStorage.getItem(key) ||
+        document.getElementsByTagName('base')[0]?.getAttribute('href') ||
+        '/';
 
-  window.sessionStorage.setItem(key, base);
+    window.sessionStorage.setItem(key, base);
 
-  /* devblock:start */
-  console.log(`base URL is ${base}`);
-  /* devblock:end */
+    /* devblock:start */
+    console.log(`base URL is ${base}`);
+    /* devblock:end */
 
-  return base;
+    return base;
 };
 
 export const newGuid = () => uuidv4();
@@ -33,12 +33,10 @@ export const newGuid = () => uuidv4();
  * @returns real url
  */
 export function getImgSrc(url: string) {
-  //if (typeof url !== 'string') return url;
-  const base = GetBaseUrl();
+    //if (typeof url !== 'string') return url;
+    const base = GetBaseUrl();
 
-  return !base || base === '/' || url.indexOf(base) >= 0
-    ? url
-    : `${base}/${url}`;
+    return !base || base === '/' || url.indexOf(base) >= 0 ? url : `${base}/${url}`;
 }
 
 /**
@@ -49,51 +47,43 @@ export function getImgSrc(url: string) {
  * @param {Array} [secondArray=[]]
  * @param {Function} [selector=i => i.id]
  */
-export function Merge(
-  fistArray = [],
-  secondArray = [],
-  selector = (i: any) => i.id
-) {
-  const firstQuery = linq.from(fistArray);
-  const secondQuery = linq.from(secondArray);
+export function Merge(fistArray = [], secondArray = [], selector = (i: any) => i.id) {
+    const firstQuery = linq.from(fistArray);
+    const secondQuery = linq.from(secondArray);
 
-  const news = secondQuery.where(i =>
-    firstQuery.all(f => selector(f) !== selector(i))
-  );
+    const news = secondQuery.where((i) => firstQuery.all((f) => selector(f) !== selector(i)));
 
-  const exists = secondQuery.where(i =>
-    firstQuery.any(f => selector(f) === selector(i))
-  );
+    const exists = secondQuery.where((i) => firstQuery.any((f) => selector(f) === selector(i)));
 
-  return firstQuery
-    .select(i => {
-      const found = exists.firstOrDefault(e => selector(e) === selector(i));
-      return found ? Object.assign({}, i, found) : i;
-    })
-    .union(news)
-    .toArray();
+    return firstQuery
+        .select((i) => {
+            const found = exists.firstOrDefault((e) => selector(e) === selector(i));
+            return found ? Object.assign({}, i, found) : i;
+        })
+        .union(news)
+        .toArray();
 }
 export function getAvatar(avatar: string): string {
-  const tmp = avatar
-    ? avatar.includes('data:image')
-      ? avatar
-      : `data:image/png;base64,${avatar}`
-    : Default.DefaultAvatar;
-  return tmp;
+    const tmp = avatar
+        ? avatar.includes('data:image')
+            ? avatar
+            : `data:image/png;base64,${avatar}`
+        : Default.DefaultAvatar;
+    return tmp;
 }
 
 export function isValidEmail(email: string): boolean {
-  if (email && !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i.test(email)) {
-    return false;
-  }
-  return true;
+    if (email && !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i.test(email)) {
+        return false;
+    }
+    return true;
 }
 
 export function convertToFormData(object: any): FormData | undefined {
-  if (!object) return undefined;
+    if (!object) return undefined;
 
-  const formData = new FormData();
-  for (var key in object) formData.append(key, object[key]);
+    const formData = new FormData();
+    for (var key in object) formData.append(key, object[key]);
 
-  return formData;
+    return formData;
 }

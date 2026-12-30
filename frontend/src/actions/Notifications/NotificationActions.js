@@ -6,8 +6,8 @@ import { newGuid } from '../../commons/commonFuncs';
 
 //Moved the type of all actions on top so it will be eaiser if need refectoring the names.
 const TYPES = {
-  AddedOrUpdated: '@Notification/AddedOrUpdated',
-  Deleted: '@Notification/Deleted'
+    AddedOrUpdated: '@Notification/AddedOrUpdated',
+    Deleted: '@Notification/Deleted'
 };
 
 /**
@@ -22,26 +22,26 @@ const TYPES = {
  * @returns {NotificationItemPropTypes}
  */
 export function newNotification(type, message, title, group, onClick) {
-  if (typeof title === 'function' && !onClick) {
-    onClick = title;
-    title = '';
-  }
+    if (typeof title === 'function' && !onClick) {
+        onClick = title;
+        title = '';
+    }
 
-  if (typeof group === 'function' && !onClick) {
-    onClick = group;
-    group = '';
-  }
+    if (typeof group === 'function' && !onClick) {
+        onClick = group;
+        group = '';
+    }
 
-  return {
-    id: newGuid(),
-    type,
-    message,
-    title,
-    group,
-    createdOn: dayjs(),
-    onClick,
-    status: NotificationStatus.NEW
-  };
+    return {
+        id: newGuid(),
+        type,
+        message,
+        title,
+        group,
+        createdOn: dayjs(),
+        onClick,
+        status: NotificationStatus.NEW
+    };
 }
 
 /**
@@ -74,7 +74,5 @@ export const deleteNotifications = makeActionCreator(TYPES.Deleted);
  * @returns
  */
 export function notify(type, message, title, group, onClick) {
-  return addOrUpdateNotifications(
-    newNotification(type, message, title, group, onClick)
-  );
+    return addOrUpdateNotifications(newNotification(type, message, title, group, onClick));
 }

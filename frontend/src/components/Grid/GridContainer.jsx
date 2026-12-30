@@ -7,7 +7,6 @@ function GridContainer({ children, ...rest }) {
             container
             {...rest}
             sx={{
-                margin: '0 -15px !important',
                 width: 'unset'
             }}
         >

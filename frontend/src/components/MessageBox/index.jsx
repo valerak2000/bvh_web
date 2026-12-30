@@ -117,7 +117,7 @@ function MessageBox({
                     justifyContent="flex-start"
                 >
                     {finalIcon && (
-                        <GridItem xs={4} sm={2} md={2} sx={{ padding: '0px' }}>
+                        <GridItem size={{ xs: 4, sm: 2, md: 2 }} sx={{ padding: '0px' }}>
                             {finalIcon}
                         </GridItem>
                     )}

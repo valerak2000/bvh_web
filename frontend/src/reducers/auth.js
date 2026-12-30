@@ -5,7 +5,6 @@ import {
     AUTH_LOGOUT_USER
 } from '../constants';
 
-
 const initialState = {
     token: null,
     userName: null,
@@ -52,4 +51,3 @@ export default function authReducer(state = initialState, action) {
             return state;
     }
 }
-

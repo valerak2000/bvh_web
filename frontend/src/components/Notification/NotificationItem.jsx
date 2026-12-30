@@ -112,19 +112,19 @@ function NotificationItem({
     return (
         <StyledListItem ownerState={ownerState} onClick={onClick}>
             <Grid container spacing={0}>
-                <Grid item xs={1} className={type}>
+                <Grid size={{ xs: 1 }} className={type}>
                     <Icon />
                 </Grid>
-                <Grid item xs={8} className="title">
+                <Grid size={{ xs: 8 }} className="title">
                     {title}
                 </Grid>
-                <Grid item xs={3} className="date">
+                <Grid size={{ xs: 3 }} className="date">
                     {formatDate(createdOn)}
                 </Grid>
-                <Grid item xs={11} className="message">
+                <Grid size={{ xs: 11 }} className="message">
                     {message}
                 </Grid>
-                <Grid item xs={1}>
+                <Grid size={{ xs: 1 }}>
                     <Tooltip title={'close'} placement="top">
                         <IconButton className="iconButton" onClick={onClose} size="large">
                             <CloseIcon className="close" />

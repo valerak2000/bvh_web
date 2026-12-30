@@ -12,22 +12,17 @@ function UrlicaZaklyuchenieDogovorovHolvodView(props) {
     const { card } = theme.app;
 
     return (
-        <Card
-            square = { true }
-            sx = { card }
-        >
+        <Card square={true} sx={card}>
             <CardHeader
-                title = 'Заключение договоров на холодное водоснабжение'
-                subheader = 'ООО «Брюховецкое водопроводное хозяйство»'
-                { ...props }
+                title="Заключение договоров на холодное водоснабжение"
+                subheader="ООО «Брюховецкое водопроводное хозяйство»"
+                {...props}
             />
-            <CardContent
-                sx = { card.text }
-            >
+            <CardContent sx={card.text}>
                 <FileLink
-                    key = 'dogovorpodklbvh'
-                    href = '/static/files/media/potrebiteliam/Договор водоснабжения с юрлицами.docx'
-                    label = 'Договор холодного водоснабжения с юридическими лицами'
+                    key="dogovorpodklbvh"
+                    href="/static/files/media/potrebiteliam/Договор водоснабжения с юрлицами.docx"
+                    label="Договор холодного водоснабжения с юридическими лицами"
                 />
             </CardContent>
         </Card>
@@ -35,7 +30,7 @@ function UrlicaZaklyuchenieDogovorovHolvodView(props) {
 }
 
 UrlicaZaklyuchenieDogovorovHolvodView.propTypes = {
-    theme: PropTypes.object.isRequired,
+    theme: PropTypes.object.isRequired
 };
 
 export default UrlicaZaklyuchenieDogovorovHolvodView;

@@ -2,7 +2,10 @@ import { render, screen } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import configureStore from 'redux-mock-store';
 
-jest.mock('react-slick', () => ({ __esModule: true, default: () => null }));
+jest.mock('react-slick', () => ({
+    __esModule: true,
+    default: ({ children }) => <div>{children}</div>
+}));
 jest.mock('react-medium-image-zoom', () => ({
     __esModule: true,
     default: ({ children }) => <div>{children}</div>
@@ -38,6 +41,8 @@ describe('Home View Tests (Container):', () => {
     it('should render the current splash step label', () => {
         renderHome();
 
-        expect(screen.getByText('Природа дарит воду – мы доставляем её Вам')).toBeInTheDocument();
+        expect(
+            screen.getByAltText('Природа дарит воду – мы доставляем её Вам')
+        ).toBeInTheDocument();
     });
 });

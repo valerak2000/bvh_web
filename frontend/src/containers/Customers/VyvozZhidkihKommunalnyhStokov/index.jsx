@@ -12,17 +12,9 @@ function VyvozZhidkihKommunalnyhStokovView(props) {
     const { card } = theme.app;
 
     return (
-        <Card
-            square = { true }
-            sx = { card }
-        >
-            <CardHeader
-                title = 'Вывоз жидких коммунальных стоков'
-                { ...props }
-            />
-            <CardContent
-                sx = { card.text }
-            >
+        <Card square={true} sx={card}>
+            <CardHeader title="Вывоз жидких коммунальных стоков" {...props} />
+            <CardContent sx={card.text}>
                 <UnderConstruct />
             </CardContent>
         </Card>
@@ -30,7 +22,7 @@ function VyvozZhidkihKommunalnyhStokovView(props) {
 }
 
 VyvozZhidkihKommunalnyhStokovView.propTypes = {
-    theme: PropTypes.object.isRequired,
+    theme: PropTypes.object.isRequired
 };
 
 export default VyvozZhidkihKommunalnyhStokovView;

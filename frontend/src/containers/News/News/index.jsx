@@ -60,33 +60,36 @@ const news = [
 function ListNews(props) {
     const theme = useTheme();
     const listItems = props.items.map((item, index) => {
-        if (!props.expanded.some(menu => menu.key === item.key))
+        if (!props.expanded.some((menu) => menu.key === item.key))
             props.expanded.push({ key: item.key, open: false });
 
-        let selectedItem = props.expanded.filter(menu => menu.key === item.key)[0];
-        let open = selectedItem !== undefined && selectedItem.open !== undefined ? selectedItem.open : false;
+        let selectedItem = props.expanded.filter((menu) => menu.key === item.key)[0];
+        let open =
+            selectedItem !== undefined && selectedItem.open !== undefined
+                ? selectedItem.open
+                : false;
 
         return (
-            <ImageListItem key = { index } cols = { item.cols || 1 }>
-                <img src = { item.picture } alt = { item.title } />
+            <ImageListItem key={index} cols={item.cols || 1}>
+                <img src={item.picture} alt={item.title} />
                 <ImageListItemBar
-                    title = { `${ item.title }` }
-                    position = 'bottom'
-                    subtitle = { <span>{ item.date }</span> }
-                    actionIcon = {
+                    title={`${item.title}`}
+                    position="bottom"
+                    subtitle={<span>{item.date}</span>}
+                    actionIcon={
                         <IconButton size="large">
                             <MoreIcon />
                         </IconButton>
                     }
-                    actionPosition = 'right'
-                    onClick = { (e) => props.onClick(item.key, e) }
-                    sx = {{
+                    actionPosition="right"
+                    onClick={(e) => props.onClick(item.key, e)}
+                    sx={{
                         height: '3rem',
                         background:
                             'linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.2) 70%, rgba(0,0,0,0) 100%)',
                         '& .MuiImageListItemBar-actionIcon': {
-                            color: 'white',
-                        },
+                            color: 'white'
+                        }
                     }}
                 />
             </ImageListItem>
@@ -94,32 +97,34 @@ function ListNews(props) {
     });
 
     return (
-        <React.Fragment key = 'News'>
-            { props.items.length > 0 ? (
-                <div sx = {{
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    justifyContent: 'space-around',
-                    overflow: 'hidden',
-                    backgroundColor: theme.palette.background.paper,
-                }}>
+        <React.Fragment key="News">
+            {props.items.length > 0 ? (
+                <div
+                    sx={{
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        justifyContent: 'space-around',
+                        overflow: 'hidden',
+                        backgroundColor: theme.palette.background.paper
+                    }}
+                >
                     <ImageList
-                        cols = { 3 }
-                        rowHeight = { 180 }
-                        sx = {{
+                        cols={3}
+                        rowHeight={180}
+                        sx={{
                             width: 950,
-                            transform: 'translateZ(0)',
+                            transform: 'translateZ(0)'
                         }}
                     >
-                        { listItems }
+                        {listItems}
                     </ImageList>
                 </div>
             ) : (
                 <Typography
-                    variant = 'body1'
-                    color = 'textSecondary'
-                    sx = {{
-                        margin: 'auto auto auto 2rem',
+                    variant="body1"
+                    color="textSecondary"
+                    sx={{
+                        margin: 'auto auto auto 2rem'
                     }}
                 >
                     Новостей нет.
@@ -134,7 +139,7 @@ function NewsView(props) {
     const { card } = theme.app;
     const [expanded, setExpanded] = React.useState(null);
 
-    const handleNewsClick = (key, e ) => {
+    const handleNewsClick = (key, e) => {
         console.log(key);
     };
 
@@ -145,22 +150,14 @@ function NewsView(props) {
     }, [expanded]);
 
     return (
-        <Card
-            square = { true }
-            sx = { card }
-        >
-            <CardHeader
-                title = 'Новости'
-                { ...props }
-            />
-            <CardContent
-                sx = { card.text }
-            >
+        <Card square={true} sx={card}>
+            <CardHeader title="Новости" {...props} />
+            <CardContent sx={card.text}>
                 <ListNews
-                    items = { news }
-                    onClick = { handleNewsClick }
-                    expanded = { expanded || [] }
-                    { ...props }
+                    items={news}
+                    onClick={handleNewsClick}
+                    expanded={expanded || []}
+                    {...props}
                 />
             </CardContent>
         </Card>
@@ -168,7 +165,7 @@ function NewsView(props) {
 }
 
 NewsView.propTypes = {
-    theme: PropTypes.object.isRequired,
+    theme: PropTypes.object.isRequired
 };
 
 export default NewsView;

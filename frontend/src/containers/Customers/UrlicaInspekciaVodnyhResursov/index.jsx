@@ -12,17 +12,9 @@ function UrlicaInspekciaVodnyhResursovView(props) {
     const { card } = theme.app;
 
     return (
-        <Card
-            square = { true }
-            sx = { card }
-        >
-            <CardHeader
-                title = 'Инспекция водных ресурсов'
-                { ...props }
-            />
-            <CardContent
-                sx = { card.text }
-            >
+        <Card square={true} sx={card}>
+            <CardHeader title="Инспекция водных ресурсов" {...props} />
+            <CardContent sx={card.text}>
                 <UnderConstruct />
             </CardContent>
         </Card>
@@ -30,7 +22,7 @@ function UrlicaInspekciaVodnyhResursovView(props) {
 }
 
 UrlicaInspekciaVodnyhResursovView.propTypes = {
-    theme: PropTypes.object.isRequired,
+    theme: PropTypes.object.isRequired
 };
 
 export default UrlicaInspekciaVodnyhResursovView;

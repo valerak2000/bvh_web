@@ -13,17 +13,9 @@ function ElektronnayaPriemnayaView(props) {
     const { card } = theme.app;
 
     return (
-        <Card
-            square = { true }
-            sx = { card }
-        >
-            <CardHeader
-                title = 'Электронная приемная'
-                { ...props }
-            />
-            <CardContent
-                sx = { card.text }
-            >
+        <Card square={true} sx={card}>
+            <CardHeader title="Электронная приемная" {...props} />
+            <CardContent sx={card.text}>
                 <UnderConstruct />
             </CardContent>
         </Card>
@@ -31,7 +23,7 @@ function ElektronnayaPriemnayaView(props) {
 }
 
 ElektronnayaPriemnayaView.propTypes = {
-    theme: PropTypes.object.isRequired,
+    theme: PropTypes.object.isRequired
 };
 
 export default ElektronnayaPriemnayaView;

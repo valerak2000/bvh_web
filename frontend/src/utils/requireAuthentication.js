@@ -31,10 +31,7 @@ export default function requireAuthentication(Component) {
         render() {
             return (
                 <div>
-                    {this.props.isAuthenticated === true
-                        ? <Component {...this.props} />
-                        : null
-                    }
+                    {this.props.isAuthenticated === true ? <Component {...this.props} /> : null}
                 </div>
             );
         }

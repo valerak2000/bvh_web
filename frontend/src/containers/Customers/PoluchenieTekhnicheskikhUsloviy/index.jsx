@@ -15,50 +15,38 @@ function PoluchenieTekhnicheskikhUsloviyView(props) {
     const { card, ul, li } = app;
 
     return (
-        <Card
-            square = { true }
-            sx = { card }
-        >
+        <Card square={true} sx={card}>
             <CardHeader
-                title = 'Получение технических условий'
-                subheader = 'на замену или установку прибора учета'
-                { ...props }
+                title="Получение технических условий"
+                subheader="на замену или установку прибора учета"
+                {...props}
             />
-            <CardContent
-                sx = { card.text }
-            >
+            <CardContent sx={card.text}>
                 <Typography
-                    variant = 'body1'
-                    color = 'textSecondary'
-                    sx = {{
+                    variant="body1"
+                    color="textSecondary"
+                    sx={{
                         margin: 'auto auto auto 0.5rem',
                         textAlign: 'justify',
-                        textIndent: '1.5em',
+                        textIndent: '1.5em'
                     }}
                 >
                     <strong>Необходимый пакет документов (ксерокопии):</strong>
                 </Typography>
-                <ul style = { ul }>
-                    <li style = { li }>
+                <ul style={ul}>
+                    <li style={li}>
                         Паспорт гражданина Российской Федерации (страницы с фотографией и пропиской)
                     </li>
-                    <li style = { li }>
-                        Правоустанавливающие документы на домовладение
-                    </li>
-                    <li style = { li }>
-                        Правоустанавливающие документы на земельный участок
-                    </li>
-                    <li style = { li }>
-                        Акт контрольного съема (при повторной замене прибора учета)
-                    </li>
+                    <li style={li}>Правоустанавливающие документы на домовладение</li>
+                    <li style={li}>Правоустанавливающие документы на земельный участок</li>
+                    <li style={li}>Акт контрольного съема (при повторной замене прибора учета)</li>
                 </ul>
                 <br />
                 Выдача технических условий через 10 рабочих дней
-
                 <FileLink
-                    key = 'zayavvtu'
-                    href = '/static/files/media/potrebiteliam/Заявление на выдачу технических условий.docx'
-                    label = 'Заявление на выдачу технических условий'
+                    key="zayavvtu"
+                    href="/static/files/media/potrebiteliam/Заявление на выдачу технических условий.docx"
+                    label="Заявление на выдачу технических условий"
                 />
             </CardContent>
         </Card>
@@ -66,7 +54,7 @@ function PoluchenieTekhnicheskikhUsloviyView(props) {
 }
 
 PoluchenieTekhnicheskikhUsloviyView.propTypes = {
-    theme: PropTypes.object.isRequired,
+    theme: PropTypes.object.isRequired
 };
 
 export default PoluchenieTekhnicheskikhUsloviyView;

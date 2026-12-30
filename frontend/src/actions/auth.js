@@ -11,7 +11,6 @@ import {
     SIGNUP_LOGIN_USER_SUCCESS
 } from '../constants';
 
-
 export function authLoginUserSuccess(token, user) {
     sessionStorage.setItem('token', token);
     sessionStorage.setItem('user', JSON.stringify(user));
@@ -64,9 +63,9 @@ export function authLoginUser(email, password, redirect = '/') {
         return fetch(`${SERVER_URL}/api/v1/accounts/login/`, {
             method: 'post',
             headers: {
-                'Accept': 'application/json',
+                Accept: 'application/json',
                 'Content-Type': 'application/json',
-                'Authorization': `Basic ${auth}`
+                Authorization: `Basic ${auth}`
             }
         })
             .then(checkHttpStatus)
@@ -76,17 +75,35 @@ export function authLoginUser(email, password, redirect = '/') {
                 navigateTo(redirect);
             })
             .catch((error) => {
-                if (error && typeof error.response !== 'undefined' && error.response.status === 401) {
+                if (
+                    error &&
+                    typeof error.response !== 'undefined' &&
+                    error.response.status === 401
+                ) {
                     // Invalid authentication credentials
                     return error.response.json().then((data) => {
                         dispatch(authLoginUserFailure(401, data.non_field_errors[0]));
                     });
-                } else if (error && typeof error.response !== 'undefined' && error.response.status >= 500) {
+                } else if (
+                    error &&
+                    typeof error.response !== 'undefined' &&
+                    error.response.status >= 500
+                ) {
                     // Server side error
-                    dispatch(authLoginUserFailure(500, 'A server error occurred while sending your data!'));
+                    dispatch(
+                        authLoginUserFailure(
+                            500,
+                            'A server error occurred while sending your data!'
+                        )
+                    );
                 } else {
                     // Most likely connection issues
-                    dispatch(authLoginUserFailure('Connection Error', 'An error occurred while sending your data!'));
+                    dispatch(
+                        authLoginUserFailure(
+                            'Connection Error',
+                            'An error occurred while sending your data!'
+                        )
+                    );
                 }
 
                 return Promise.resolve(); // TODO: we need a promise here because of the tests, find a better way
@@ -130,9 +147,9 @@ export function signupLoginUser(email, password, redirect = '/') {
         return fetch(`${SERVER_URL}/api/v1/accounts/login/`, {
             method: 'post',
             headers: {
-                'Accept': 'application/json',
+                Accept: 'application/json',
                 'Content-Type': 'application/json',
-                'Authorization': `Basic ${auth}`
+                Authorization: `Basic ${auth}`
             }
         })
             .then(checkHttpStatus)
@@ -142,17 +159,35 @@ export function signupLoginUser(email, password, redirect = '/') {
                 navigateTo(redirect);
             })
             .catch((error) => {
-                if (error && typeof error.response !== 'undefined' && error.response.status === 401) {
+                if (
+                    error &&
+                    typeof error.response !== 'undefined' &&
+                    error.response.status === 401
+                ) {
                     // Invalid authentication credentials
                     return error.response.json().then((data) => {
                         dispatch(signupLoginUserFailure(401, data.non_field_errors[0]));
                     });
-                } else if (error && typeof error.response !== 'undefined' && error.response.status >= 500) {
+                } else if (
+                    error &&
+                    typeof error.response !== 'undefined' &&
+                    error.response.status >= 500
+                ) {
                     // Server side error
-                    dispatch(signupLoginUserFailure(500, 'A server error occurred while sending your data!'));
+                    dispatch(
+                        signupLoginUserFailure(
+                            500,
+                            'A server error occurred while sending your data!'
+                        )
+                    );
                 } else {
                     // Most likely connection issues
-                    dispatch(signupLoginUserFailure('Connection Error', 'An error occurred while sending your data!'));
+                    dispatch(
+                        signupLoginUserFailure(
+                            'Connection Error',
+                            'An error occurred while sending your data!'
+                        )
+                    );
                 }
 
                 return Promise.resolve(); // TODO: we need a promise here because of the tests, find a better way

@@ -4,10 +4,7 @@ import Typography from '@mui/material/Typography';
 
 function UnderConstruct() {
     return (
-        <Typography
-            variant="h3"
-            color="textSecondary"
-        >
+        <Typography variant="h3" color="textSecondary">
             Раздел находится в разработке
         </Typography>
     );

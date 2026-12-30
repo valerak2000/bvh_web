@@ -1,7 +1,4 @@
-import {
-    DATA_RECEIVE_PROTECTED_DATA,
-    DATA_FETCH_PROTECTED_DATA_REQUEST
-} from '../constants';
+import { DATA_RECEIVE_PROTECTED_DATA, DATA_FETCH_PROTECTED_DATA_REQUEST } from '../constants';
 
 const initialState = {
     data: null,
@@ -24,4 +21,3 @@ export default function dataReducer(state = initialState, action) {
             return state;
     }
 }
-

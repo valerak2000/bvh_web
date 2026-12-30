@@ -12,17 +12,9 @@ function PreyskurantUslugDlyaFizicheskihLicView(props) {
     const { card } = theme.app;
 
     return (
-        <Card
-            square = { true }
-            sx = { card }
-        >
-            <CardHeader
-                title = 'Прейскурант услуг для физических лиц'
-                { ...props }
-            />
-            <CardContent
-                sx = { card.text }
-            >
+        <Card square={true} sx={card}>
+            <CardHeader title="Прейскурант услуг для физических лиц" {...props} />
+            <CardContent sx={card.text}>
                 <UnderConstruct />
             </CardContent>
         </Card>
@@ -30,7 +22,7 @@ function PreyskurantUslugDlyaFizicheskihLicView(props) {
 }
 
 PreyskurantUslugDlyaFizicheskihLicView.propTypes = {
-    theme: PropTypes.object.isRequired,
+    theme: PropTypes.object.isRequired
 };
 
 export default PreyskurantUslugDlyaFizicheskihLicView;

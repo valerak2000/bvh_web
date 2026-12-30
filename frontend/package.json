@@ -14,8 +14,7 @@
     "redux-devtools-extension",
     "hmr",
     "starter",
-    "boilerplate",
-    "material-ui"
+    "boilerplate"
   ],
   "author": "Kozlitin Valeriy <valera_k2000@inbox.ru>",
   "license": "MIT",
@@ -97,9 +96,7 @@
     "@types/webpack": "latest",
     "@yandex/ymaps3-types": "^1.0.22770509",
     "babel-loader": "10.1.1",
-    "babel-plugin-import": "latest",
     "babel-plugin-module-resolver": "latest",
-    "babel-plugin-transform-imports": "latest",
     "babel-plugin-transform-remove-console": "latest",
     "bundlesize": "0.18.2",
     "clean-webpack-plugin": "latest",
@@ -153,9 +150,9 @@
     "@fortawesome/free-solid-svg-icons": "7.3.1",
     "@fortawesome/react-fontawesome": "latest",
     "@loadable/component": "latest",
-    "@mui/icons-material": "^5.18.0",
-    "@mui/material": "^5.18.0",
-    "@mui/system": "^5.18.0",
+    "@mui/icons-material": "^7.3.11",
+    "@mui/material": "^7.3.11",
+    "@mui/system": "^7.3.11",
     "@mui/x-data-grid": "^7.29.13",
     "autoprefixer": "10.7.1",
     "axios": "1.22.0",
@@ -250,14 +247,14 @@
   },
   "bundlesize": [
     {
-      "path": "./dist/*.*",
+      "path": "../static/bundles/*.js",
       "compression": "gzip",
-      "maxSize": "150 kB"
+      "maxSize": "200 kB"
     },
     {
-      "path": "./dist/*.*",
+      "path": "../static/bundles/*.js",
       "compression": "none",
-      "maxSize": "500 kB"
+      "maxSize": "700 kB"
     }
   ]
 }

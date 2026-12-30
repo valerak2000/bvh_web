@@ -35,12 +35,14 @@ const Loader = (loadComponent) => {
             const { Component } = this.state;
             if (!Component) {
                 return (
-                    <div style={{ 
-                        display: 'flex', 
-                        justifyContent: 'center', 
-                        alignItems: 'center', 
-                        height: '100vh' 
-                    }}>
+                    <div
+                        style={{
+                            display: 'flex',
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                            height: '100vh'
+                        }}
+                    >
                         <CircularProgress />
                     </div>
                 );

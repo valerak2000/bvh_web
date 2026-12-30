@@ -19,33 +19,6 @@
     "@babel/plugin-transform-private-methods",
     "@babel/plugin-transform-private-property-in-object",
     "@babel/plugin-transform-async-to-generator",
-    [
-      "import",
-      {
-        "libraryName": "@material-ui/core",
-        "libraryDirectory": "",
-        "camel2DashComponentName": false
-      },
-      "material-core"
-    ],
-    [
-      "import",
-      {
-        "libraryName": "@material-ui/icons",
-        "libraryDirectory": "",
-        "camel2DashComponentName": false
-      },
-      "material-icon"
-    ],
-    [
-      "transform-imports",
-      {
-        "material-ui": {
-          "transform": "@material-ui/core/${member}",
-          "preventFullImport": true
-        }
-      }
-    ],
     /*"babel-plugin-lodash",
     [
       "module-resolver",

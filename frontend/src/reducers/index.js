@@ -8,5 +8,5 @@ export default combineReducers({
     auth: authReducer,
     data: dataReducer,
     messageBox: MessageBoxReducer,
-    notifications: NotificationReducer,
+    notifications: NotificationReducer
 });

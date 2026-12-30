@@ -17,12 +17,7 @@ function ProtectedView(props) {
         <div>
             <div>
                 <h2>Личная информация</h2>
-                {
-                    isFetching === true ?
-                        <p>Загрузка данных...</p>
-                        :
-                        <UnderConstruct />
-                }
+                {isFetching === true ? <p>Загрузка данных...</p> : <UnderConstruct />}
             </div>
         </div>
     );

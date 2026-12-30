@@ -20,4 +20,3 @@ export const HOME_MENU_MP = 'map';
 export const ABOUT_MENU = 'about';
 export const CUSTOMERS_MENU = 'customers';
 export const NEWS_MENU = 'news';
-

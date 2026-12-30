@@ -12,22 +12,17 @@ function FizlicaZaklyuchenieDogovorovHolvodView(props) {
     const { card } = theme.app;
 
     return (
-        <Card
-            square = { true }
-            sx = { card }
-        >
+        <Card square={true} sx={card}>
             <CardHeader
-                title = 'Заключение договоров на холодное водоснабжение'
-                subheader = 'ООО «Брюховецкое водопроводное хозяйство»'
-                { ...props }
+                title="Заключение договоров на холодное водоснабжение"
+                subheader="ООО «Брюховецкое водопроводное хозяйство»"
+                {...props}
             />
-            <CardContent
-                sx = { card.text }
-            >
+            <CardContent sx={card.text}>
                 <FileLink
-                    key = 'dogovorpodklbvh'
-                    href = '/static/files/media/potrebiteliam/Договор водоснабжения с физлицами.docx'
-                    label = 'Договор холодного водоснабжения с физическими лицами'
+                    key="dogovorpodklbvh"
+                    href="/static/files/media/potrebiteliam/Договор водоснабжения с физлицами.docx"
+                    label="Договор холодного водоснабжения с физическими лицами"
                 />
             </CardContent>
         </Card>
@@ -35,7 +30,7 @@ function FizlicaZaklyuchenieDogovorovHolvodView(props) {
 }
 
 FizlicaZaklyuchenieDogovorovHolvodView.propTypes = {
-    theme: PropTypes.object.isRequired,
+    theme: PropTypes.object.isRequired
 };
 
 export default FizlicaZaklyuchenieDogovorovHolvodView;

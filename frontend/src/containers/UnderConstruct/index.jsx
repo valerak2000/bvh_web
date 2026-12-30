@@ -8,13 +8,8 @@ function UnderConstructView() {
     const { card } = theme.app;
 
     return (
-        <Card
-            sx = { card }
-        >
-            <CardHeader
-                title = 'Страница находится в разработке'
-                sx = { card.title }
-            />
+        <Card sx={card}>
+            <CardHeader title="Страница находится в разработке" sx={card.title} />
         </Card>
     );
 }

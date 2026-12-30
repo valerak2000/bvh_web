@@ -2,4 +2,4 @@
 docker
 +maps
 +добавить таблицы с сортировкой (@mui/x-data-grid: Vacancies, Tarifs)
-mui обновить до v6
+mui обновить до v7

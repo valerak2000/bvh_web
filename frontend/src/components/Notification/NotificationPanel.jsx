@@ -51,7 +51,7 @@ const StyledBackground = styled('div')(({ image }) => ({
         zIndex: '3',
         width: '100%',
         height: '100%',
-        content: '\'\'',
+        content: "''",
         display: 'block',
         background: '#000',
         opacity: '.8'
@@ -63,7 +63,7 @@ const StyledLogo = styled('div')({
     padding: '15px 15px',
     zIndex: '4',
     '&:after': {
-        content: '\'\'',
+        content: "''",
         position: 'absolute',
         bottom: '0',
         height: '1px',

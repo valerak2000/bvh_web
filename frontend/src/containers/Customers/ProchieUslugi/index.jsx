@@ -12,17 +12,9 @@ function ProchieUslugiView(props) {
     const { card } = theme.app;
 
     return (
-        <Card
-            square = { true }
-            sx = { card }
-        >
-            <CardHeader
-                title = 'Прочие услуги'
-                { ...props }
-            />
-            <CardContent
-                sx = { card.text }
-            >
+        <Card square={true} sx={card}>
+            <CardHeader title="Прочие услуги" {...props} />
+            <CardContent sx={card.text}>
                 <UnderConstruct />
             </CardContent>
         </Card>
@@ -30,10 +22,9 @@ function ProchieUslugiView(props) {
 }
 
 ProchieUslugiView.propTypes = {
-    theme: PropTypes.object.isRequired,
+    theme: PropTypes.object.isRequired
 };
 
-ProchieUslugiView.defaultProps = {
-};
+ProchieUslugiView.defaultProps = {};
 
 export default ProchieUslugiView;

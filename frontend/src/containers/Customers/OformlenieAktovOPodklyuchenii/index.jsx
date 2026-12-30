@@ -12,17 +12,9 @@ function OformlenieAktovOPodklyucheniiView(props) {
     const { card } = theme.app;
 
     return (
-        <Card
-            square = { true }
-            sx = { card }
-        >
-            <CardHeader
-                title = 'Оформление актов технической приемки'
-                { ...props }
-            />
-            <CardContent
-                sx = { card.text }
-            >
+        <Card square={true} sx={card}>
+            <CardHeader title="Оформление актов технической приемки" {...props} />
+            <CardContent sx={card.text}>
                 <UnderConstruct />
             </CardContent>
         </Card>
@@ -30,7 +22,7 @@ function OformlenieAktovOPodklyucheniiView(props) {
 }
 
 OformlenieAktovOPodklyucheniiView.propTypes = {
-    theme: PropTypes.object.isRequired,
+    theme: PropTypes.object.isRequired
 };
 
 export default OformlenieAktovOPodklyucheniiView;
